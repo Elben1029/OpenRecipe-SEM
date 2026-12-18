@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+
+  /* Brand & neutral palette (Document 05 §02 & §13) */
+  --color-forest: #365743;
+  --color-forest-hover: #2c4837;
+  --color-terracotta: #b85c38;
+  /* Accessible darker terracotta (>= 5.5:1 on #FAF8F3 and #FFFFFF for WCAG 2.2 AA small text) */
+  --color-terracotta-text: #9a4726;
+  --color-sage: #dde7d8;
+  --color-cream: #faf8f3;
+  --color-surface: #ffffff;
+  --color-charcoal: #262b26;
+  --color-muted-olive: #626a60;
+  --color-warm-stone: #e5e1d8;
+  --color-light-sand: #f0ede5;
+
+  /* Semantic feedback colours (WCAG 2.2 AA contrast verified against white/cream) */
+  --color-success: #2e6b45;
+  --color-success-surface: #e8f2ec;
+  --color-warning: #8a622a;
+  --color-warning-surface: #f7efe2;
+  --color-destructive: #a52d2d;
+  --color-destructive-surface: #faeaea;
+
+  /* Radius tokens (Document 05 §03) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+@theme inline {
+  --color-background: var(--color-cream);
+  --color-foreground: var(--color-charcoal);
+  --color-primary: var(--color-forest);
+  --color-primary-hover: var(--color-forest-hover);
+  --color-primary-foreground: #ffffff;
+  --color-accent: var(--color-terracotta-text);
+  --color-accent-surface: var(--color-terracotta);
+  --color-accent-foreground: #ffffff;
+  --color-secondary: var(--color-sage);
+  --color-secondary-foreground: var(--color-forest);
+  --color-muted: var(--color-light-sand);
+  --color-muted-foreground: var(--color-muted-olive);
+  --color-border: var(--color-warm-stone);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-charcoal);
+  --color-success: var(--color-success);
+  --color-success-surface: var(--color-success-surface);
+  --color-warning: var(--color-warning);
+  --color-warning-surface: var(--color-warning-surface);
+  --color-destructive: var(--color-destructive);
+  --color-destructive-surface: var(--color-destructive-surface);
+
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-dm-sans), Arial, sans-serif;
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-dm-sans), Arial, sans-serif;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Visible accessible focus indicator (WCAG 2.2 AA) */
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 2px;
+}
+
+/* Safe-area utility for mobile bottom navigation */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

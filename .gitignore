@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+.npm-cache/
+.audit-tools/
+
+# Build & runtime outputs
+dist/
+.next/
+.vinext/
+.open-next/
+.wrangler/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment & secrets
+.env*
+.dev.vars*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+*.backup
+*.zip
+*.7z
+*.tar.gz
+.npmrc
+
+# Private original project planning documents (all versions and extensions)
+*01_OpenRecipe_Project_Requirements_Document*
+*02_OpenRecipe_Technology_Stack_Plan*
+*03_OpenRecipe_System_Architecture*
+*04_OpenRecipe_Database_Design_and_ERD*
+*05_OpenRecipe_UI_UX_Design_Specification*
+*06_OpenRecipe_Development_Implementation_Plan*
+*07_OpenRecipe_Testing_and_Deployment_Plan*
+
+# Testing & coverage
+coverage/
+playwright-report/
+test-results/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log

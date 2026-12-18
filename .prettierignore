@@ -1,0 +1,13 @@
+node_modules
+dist
+.next
+.vinext
+.open-next
+.wrangler
+coverage
+playwright-report
+test-results
+package-lock.json
+worker-configuration.d.ts
+drizzle/migrations
+docs
