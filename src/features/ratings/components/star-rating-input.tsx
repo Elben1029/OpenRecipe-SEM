@@ -1,11 +1,12 @@
 "use client";
 
-import { useId, useState, useTransition } from "react";
+import { useId, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { RatingSummary } from "@/features/ratings/components/rating-summary";
+import { settleRatingSubmission } from "@/features/ratings/submit";
 import {
   RATING_SCORES,
   type RatingScore,
@@ -30,6 +31,9 @@ interface StarRatingInputProps {
  * Follows the BookmarkButton pattern recovered in Task 2: the member's chosen stars change at
  * once and are restored if the save fails. The average and count change only from the server's
  * reply, so a failed save never shows a false summary.
+ *
+ * The radios stay enabled while a save is in flight: disabling them would move keyboard focus off
+ * the star the member just chose. Extra selections are ignored until the save settles instead.
  */
 export function StarRatingInput({
   recipeId,
@@ -44,6 +48,7 @@ export function StarRatingInput({
   const [summary, setSummary] = useState(initialSummary);
   const [score, setScore] = useState<RatingScore | null>(initialScore);
   const [isPending, startTransition] = useTransition();
+  const savingRef = useRef(false);
 
   if (viewerState !== "active") {
     return (
@@ -62,12 +67,14 @@ export function StarRatingInput({
   }
 
   function handleSelect(next: RatingScore) {
-    if (next === score || isPending) return;
+    if (next === score || savingRef.current) return;
     const previous = score;
+    savingRef.current = true;
     setScore(next);
 
     startTransition(async () => {
-      const result = await submitRating(recipeId, next, recipeSlug);
+      const result = await settleRatingSubmission(submitRating, recipeId, next, recipeSlug);
+      savingRef.current = false;
       if (!result.ok) {
         setScore(previous);
         toast({
@@ -89,7 +96,7 @@ export function StarRatingInput({
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
       <RatingSummary summary={summary} />
-      <fieldset disabled={isPending} className="flex items-center gap-2" aria-busy={isPending}>
+      <fieldset className="flex items-center gap-2" aria-busy={isPending}>
         <legend className="sr-only">Your rating</legend>
         <span aria-hidden="true" className="text-xs font-medium text-muted-foreground">
           Your rating
@@ -107,6 +114,7 @@ export function StarRatingInput({
                   value={value}
                   checked={score === value}
                   onChange={() => handleSelect(value)}
+                  aria-disabled={isPending || undefined}
                   className="peer sr-only"
                 />
                 <label
