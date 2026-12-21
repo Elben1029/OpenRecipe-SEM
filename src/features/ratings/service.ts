@@ -13,12 +13,7 @@ export async function getRateableRecipe(d1: D1Database, recipeId: string) {
     .first<{ id: string; slug: string }>();
 }
 
-export async function saveRating(
-  d1: D1Database,
-  userId: string,
-  recipeId: string,
-  score: number,
-) {
+export async function saveRating(d1: D1Database, userId: string, recipeId: string, score: number) {
   await d1
     .prepare(
       `INSERT INTO recipe_ratings (user_id, recipe_id, score)
@@ -31,10 +26,7 @@ export async function saveRating(
     .run();
 }
 
-export async function getRatingSummary(
-  d1: D1Database,
-  recipeId: string,
-) {
+export async function getRatingSummary(d1: D1Database, recipeId: string) {
   const result = await d1
     .prepare(
       `SELECT AVG(score) AS average,
@@ -51,11 +43,7 @@ export async function getRatingSummary(
   };
 }
 
-export async function getMemberRating(
-  d1: D1Database,
-  userId: string,
-  recipeId: string,
-) {
+export async function getMemberRating(d1: D1Database, userId: string, recipeId: string) {
   const result = await d1
     .prepare(
       `SELECT score
