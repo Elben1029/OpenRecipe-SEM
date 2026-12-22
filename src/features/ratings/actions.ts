@@ -32,7 +32,7 @@ export async function submitRatingAction(
       } as const;
     }
 
-    await saveRating(d1, actor.userId, recipe.id, score);
+    await saveRating(d1, actor.userId, recipe.id, input.data.score);
 
     const summary = await getRatingSummary(d1, recipe.id);
 
