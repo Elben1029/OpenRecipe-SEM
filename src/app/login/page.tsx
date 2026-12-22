@@ -54,12 +54,12 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             <p className="mt-4 font-serif text-lg font-medium text-primary">
               Good food is meant to be shared.
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="mt-1 text-xs text-primary">
               Browse every public recipe freely — sign in only when you want to contribute or save
               favourites.
             </p>
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-primary">
             Discover &middot; Share &middot; Cook &middot; Preserve
           </p>
         </div>
