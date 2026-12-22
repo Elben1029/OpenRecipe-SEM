@@ -24,3 +24,15 @@ export type SubmitRating = (
 export function isRatingScore(value: unknown): value is RatingScore {
   return typeof value === "number" && (RATING_SCORES as readonly number[]).includes(value);
 }
+
+/**
+ * Checks that a value has the shape of a rating summary: a whole, non-negative count, and an
+ * average from 1 to 5 when there are votes or null when there are none.
+ */
+export function isRatingSummary(value: unknown): value is RatingSummary {
+  if (!value || typeof value !== "object") return false;
+  const { average, count } = value as Record<string, unknown>;
+  if (typeof count !== "number" || !Number.isInteger(count) || count < 0) return false;
+  if (count === 0) return average === null;
+  return typeof average === "number" && Number.isFinite(average) && average >= 1 && average <= 5;
+}
