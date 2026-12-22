@@ -12,6 +12,10 @@ import { ShareRecipeButton } from "@/features/discovery/components/share-recipe-
 import { isRecipeSavedByUser } from "@/features/cookbook/service";
 import { BookmarkButton } from "@/features/cookbook/components/bookmark-button";
 import { ReportRecipeDialog } from "@/features/admin/components/report-recipe-dialog";
+import { getMemberRating, getRatingSummary } from "@/features/ratings/service";
+import { submitRatingAction } from "@/features/ratings/actions";
+import { StarRatingInput } from "@/features/ratings/components/star-rating-input";
+import type { RatingViewerState } from "@/features/ratings/types";
 import { formatDifficultyLabel, formatDurationMinutes, formatServings } from "@/lib/utils";
 
 interface RecipeDetailPageProps {
@@ -61,9 +65,16 @@ export default async function RecipeDetailPage({ params }: RecipeDetailPageProps
   }
 
   const activeViewer = viewer && viewer.status === "active" ? viewer : null;
-  const initialSaved = activeViewer
-    ? await isRecipeSavedByUser(d1, activeViewer.userId, recipe.id)
-    : false;
+  const ratingViewerState: RatingViewerState = activeViewer
+    ? "active"
+    : viewer
+      ? "restricted"
+      : "guest";
+  const [initialSaved, ratingSummary, memberScore] = await Promise.all([
+    activeViewer ? isRecipeSavedByUser(d1, activeViewer.userId, recipe.id) : false,
+    getRatingSummary(d1, recipe.id),
+    activeViewer ? getMemberRating(d1, activeViewer.userId, recipe.id) : null,
+  ]);
 
   const totalLabel = formatDurationMinutes(recipe.totalMinutes);
   const prepLabel = formatDurationMinutes(recipe.prepTime);
@@ -165,6 +176,17 @@ export default async function RecipeDetailPage({ params }: RecipeDetailPageProps
               <ReportRecipeDialog recipeId={recipe.id} recipeTitle={recipe.title} />
             ) : null}
           </div>
+        </div>
+
+        <div className="border-b border-border py-3" data-testid="recipe-rating">
+          <StarRatingInput
+            recipeId={recipe.id}
+            recipeSlug={recipe.slug}
+            initialSummary={ratingSummary}
+            initialScore={memberScore}
+            viewerState={ratingViewerState}
+            submitRating={submitRatingAction}
+          />
         </div>
       </header>
 

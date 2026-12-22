@@ -1,0 +1,60 @@
+strict digraph "dependency-cruiser output"{
+    rankdir="LR" splines="true" overlap="false" nodesep="0.16" ranksep="0.18" fontname="Helvetica-bold" fontsize="9" style="rounded,bold,filled" fillcolor="#ffffff" compound="true"
+    node [shape="box" style="rounded, filled" height="0.2" color="black" fillcolor="#ffffcc" fontcolor="black" fontname="Helvetica" fontsize="9"]
+    edge [arrowhead="normal" arrowsize="0.6" penwidth="2.0" color="#00000033" fontname="Helvetica" fontsize="9"]
+
+    subgraph "cluster_src" {label="src" "src/app" [label=<app> tooltip="app" URL="src/app" shape="box3d"] }
+    "src/app" -> "src/components"
+    "src/app" -> "src/features/admin"
+    "src/app" -> "src/lib"
+    "src/app" -> "src/features/discovery"
+    "src/app" -> "src/db" [arrowhead="onormal" penwidth="1.0"]
+    "src/app" -> "src/features/cookbook"
+    "src/app" -> "src/features/recipes"
+    "src/app" -> "src/features/profiles"
+    "src/app" -> "src/features/media"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/app" {label="app" "src/app/api" [label=<api> tooltip="api" URL="src/app/api" shape="box3d"] } }
+    "src/app/api" -> "src/lib"
+    "src/app/api" -> "src/features/media"
+    "src/app/api" -> "src/db"
+    subgraph "cluster_src" {label="src" "src/components" [label=<components> tooltip="components" URL="src/components" shape="box3d"] }
+    "src/components" -> "src/lib"
+    subgraph "cluster_src" {label="src" "src/db" [label=<db> tooltip="db" URL="src/db" shape="box3d"] }
+    "src/db" -> "src/lib"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/features" {label="features" "src/features/admin" [label=<admin> tooltip="admin" URL="src/features/admin" shape="box3d"] } }
+    "src/features/admin" -> "src/components"
+    "src/features/admin" -> "src/db" [arrowhead="onormal" penwidth="1.0"]
+    "src/features/admin" -> "src/lib"
+    "src/features/admin" -> "src/features/profiles" [arrowhead="onormal" penwidth="1.0"]
+    "src/features/admin" -> "src/features/recipes"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/features" {label="features" "src/features/cookbook" [label=<cookbook> tooltip="cookbook" URL="src/features/cookbook" shape="box3d"] } }
+    "src/features/cookbook" -> "src/components"
+    "src/features/cookbook" -> "src/lib"
+    "src/features/cookbook" -> "src/db"
+    "src/features/cookbook" -> "src/features/profiles" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/features" {label="features" "src/features/discovery" [label=<discovery> tooltip="discovery" URL="src/features/discovery" shape="box3d"] } }
+    "src/features/discovery" -> "src/components" [arrowhead="onormal" penwidth="1.0"]
+    "src/features/discovery" -> "src/db"
+    "src/features/discovery" -> "src/lib"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/features" {label="features" "src/features/media" [label=<media> tooltip="media" URL="src/features/media" shape="box3d"] } }
+    "src/features/media" -> "src/db"
+    "src/features/media" -> "src/features/profiles" [arrowhead="onormal" penwidth="1.0"]
+    "src/features/media" -> "src/lib"
+    "src/features/media" -> "src/components"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/features" {label="features" "src/features/profiles" [label=<profiles> tooltip="profiles" URL="src/features/profiles" shape="box3d"] } }
+    "src/features/profiles" -> "src/db"
+    "src/features/profiles" -> "src/components"
+    "src/features/profiles" -> "src/lib"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/features" {label="features" "src/features/ratings" [label=<ratings> tooltip="ratings" URL="src/features/ratings" shape="box3d"] } }
+    "src/features/ratings" -> "src/lib"
+    "src/features/ratings" -> "src/components"
+    subgraph "cluster_src" {label="src" subgraph "cluster_src/features" {label="features" "src/features/recipes" [label=<recipes> tooltip="recipes" URL="src/features/recipes" shape="box3d"] } }
+    "src/features/recipes" -> "src/db"
+    "src/features/recipes" -> "src/components"
+    "src/features/recipes" -> "src/features/media"
+    "src/features/recipes" -> "src/lib"
+    "src/features/recipes" -> "src/features/profiles" [arrowhead="onormal" penwidth="1.0"]
+    subgraph "cluster_src" {label="src" "src/lib" [label=<lib> tooltip="lib" URL="src/lib" fillcolor="#ccffcc" shape="box3d"] }
+    "src/lib" -> "src/db"
+    "src/lib" -> "src/features/profiles"
+}
